@@ -6,9 +6,13 @@ A multi-tenant web application for universities and conference organizers to pre
 
 ## Overview
 
-Conference proceedings are often assembled from records and files held across separate tools. This project gives university teams a shared workspace to organize conference material and produce consistent research-paper and poster books, while platform administrators manage participating institutions and conferences.
+Conference Book Manager is a multi-tenant platform for universities and conference organizers to prepare, review, and generate conference proceedings. It brings conference records, research papers, poster submissions, publication front matter, and downloadable book PDFs into one workflow.
 
-### Objectives
+## Problem statement
+
+Conference proceedings often require teams to collect accepted papers and poster submissions from separate sources, then manually coordinate review, ordering, front matter, and publication output. This creates extra work and makes it harder to produce consistent, reviewable books.
+
+## Objectives
 
 - Keep conference and publication work organized by university and conference.
 - Support both research-paper and poster proceedings from intake through PDF generation.
@@ -31,7 +35,65 @@ Conference proceedings are often assembled from records and files held across se
 
 ## Screenshots
 
-Screenshots of the running application are not included yet. Capturing the requested pages requires starting the app and opening it in a browser; Docker is unavailable in the current environment, and the available browser automation service could not connect. The file `ConferenceBookManager-screens-2.html` is a preserved design prototype, not an application screenshot.
+The gallery contains 26 of the supplied application captures. Personal account details, author names, email addresses, and record identifiers visible in the selected screens are covered with opaque masks. PNG dimensions are preserved, and the original files in `C:\conference photos` were not changed. Five publication-heavy captures were omitted because removing repeated names and contact details would obscure most of those pages.
+
+### Public pages and access
+
+![Conference Book Manager homepage with sample author names redacted](screenshots/homepage.png)
+
+![Annual subscription plans](screenshots/subscription-plans.png)
+
+![Organization registration form with the example phone number redacted](screenshots/organization-registration.png)
+
+![Sign-in page with sample names in the artwork redacted](screenshots/sign-in.png)
+
+![Sign-in validation state with account email redacted](screenshots/sign-in-validation.png)
+
+### University conference workspace
+
+![Conference dashboard](screenshots/conference-dashboard.png)
+
+![Conference books with the internal record identifier redacted](screenshots/conference-books-redacted.png)
+
+![Research papers list with author details redacted](screenshots/research-papers-redacted.png)
+
+![Bulk paper upload dialog with background author details redacted](screenshots/paper-upload-redacted.png)
+
+![Paper review with paper ID and author contact data redacted](screenshots/paper-review-redacted.png)
+
+![Book workspace](screenshots/book-workspace.png)
+
+![Front matter editor](screenshots/front-matter-editor.png)
+
+![Cover designer](screenshots/cover-designer.png)
+
+![Page template editor with embedded author details redacted](screenshots/page-template-editor-redacted.png)
+
+![Book generation with account email details redacted](screenshots/book-generation-redacted.png)
+
+![Version history with account email details redacted](screenshots/version-history-redacted.png)
+
+![Poster book structure](screenshots/poster-book-structure.png)
+
+![Poster book preflight checks](screenshots/poster-book-preflight.png)
+
+![Staff management with staff email addresses redacted](screenshots/staff-management-redacted.png)
+
+![Staff invitation dialog with email addresses redacted](screenshots/staff-invitation-redacted.png)
+
+![Account settings with account email redacted](screenshots/account-settings-redacted.png)
+
+![Mobile layouts for the conference workspace](screenshots/mobile-layouts.png)
+
+### Platform administration
+
+![Platform administration overview](screenshots/platform-admin-overview.png)
+
+![University management](screenshots/platform-universities.png)
+
+![Conference management](screenshots/platform-conferences.png)
+
+![University registration requests with contact details redacted](screenshots/registration-requests-redacted.png)
 
 ## Technology
 
@@ -49,12 +111,12 @@ Screenshots of the running application are not included yet. Capturing the reque
 
 ```text
 Browser
-  └── Next.js web app (frontend/)
-        └── FastAPI JSON API (backend/app/)
-              ├── SQLAlchemy models and PostgreSQL
-              ├── Alembic schema migrations
-              ├── file storage for uploaded papers and generated books
-              └── background PDF generation jobs
+  -> Next.js web app (frontend/)
+      -> FastAPI JSON API (backend/app/)
+          -> SQLAlchemy models and PostgreSQL
+          -> Alembic schema migrations
+          -> uploaded-paper and generated-book file storage
+          -> background PDF generation jobs
 
 Docker Compose runs PostgreSQL, the API, and the web app for local development.
 ```
@@ -165,11 +227,11 @@ The repository includes pytest backend tests, Vitest frontend tests, and API/bro
 - Subscription and payment configuration: [docs/SUBSCRIPTIONS.md](docs/SUBSCRIPTIONS.md)
 - Institutional conference sync: [docs/CONFERENCE_SOURCE.md](docs/CONFERENCE_SOURCE.md)
 
-## Potential next steps
+## Future enhancements
 
 - Add a repeatable local demo-data setup for reviewing the authenticated workspace.
-- Capture and maintain screenshots of the live public, administration, and book-management screens.
-- Configure and validate a deployment against a real institutional data source and payment/email providers.
+- Add automated visual checks for the public, administration, and book-management flows.
+- Configure and validate a deployment against an institutional data source and payment/email providers.
 
 ## Author
 
