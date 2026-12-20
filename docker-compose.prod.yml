@@ -1,0 +1,105 @@
+# Production deployment: one server, HTTPS via Caddy, everything else private.
+#
+#   cp .env.production.example .env.production   # then fill in every value
+#   docker compose -f docker-compose.prod.yml --env-file .env.production up -d --build
+#
+# The browser reaches the app at https://SITE_ADDRESS and the API at https://SITE_ADDRESS/api
+# (same origin). Only Caddy publishes ports; PostgreSQL, the API and the web server do not.
+# docker-compose.yml (without .prod) remains the local development setup.
+
+name: cbm-prod
+
+x-api-env: &api-env
+  APP_ENVIRONMENT: production
+  DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:?set POSTGRES_USER}:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:?set POSTGRES_DB}
+  JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET to a long random value}
+  FRONTEND_ORIGIN: https://${SITE_ADDRESS:?set SITE_ADDRESS}
+  PAPER_STORAGE_DIR: /data
+  TRUST_PROXY_HEADERS: "true"
+  TRUSTED_PROXY_HOPS: "1"
+  SMTP_HOST: ${SMTP_HOST:-}
+  SMTP_PORT: ${SMTP_PORT:-587}
+  SMTP_USERNAME: ${SMTP_USERNAME:-}
+  SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+  SMTP_USE_TLS: ${SMTP_USE_TLS:-true}
+  SMTP_SECURITY: ${SMTP_SECURITY:-auto}
+  SMTP_TIMEOUT_SECONDS: ${SMTP_TIMEOUT_SECONDS:-15}
+  SMTP_FROM: ${SMTP_FROM:-ConferenceBookManager <no-reply@localhost>}
+  SMTP_REPLY_TO: ${SMTP_REPLY_TO:-}
+  INVITATION_DAYS: ${INVITATION_DAYS:-7}
+  # Annual subscriptions (Razorpay). Empty keys keep online payment switched off.
+  RAZORPAY_KEY_ID: ${RAZORPAY_KEY_ID:-}
+  RAZORPAY_KEY_SECRET: ${RAZORPAY_KEY_SECRET:-}
+  RAZORPAY_WEBHOOK_SECRET: ${RAZORPAY_WEBHOOK_SECRET:-}
+  ACTIVATION_LINK_HOURS: ${ACTIVATION_LINK_HOURS:-72}
+  SUPPORT_EMAIL: ${SUPPORT_EMAIL:-}
+  LOG_FORMAT: ${LOG_FORMAT:-json}
+  LOG_LEVEL: ${LOG_LEVEL:-INFO}
+  ALERT_WEBHOOK_URL: ${ALERT_WEBHOOK_URL:-}
+  MIN_FREE_DISK_MB: ${MIN_FREE_DISK_MB:-500}
+  # Optional read-only conference database (see docs/CONFERENCE_SOURCE.md)
+  CONFERENCE_SOURCE_URL: ${CONFERENCE_SOURCE_URL:-}
+  CONFERENCE_SOURCE_QUERY: ${CONFERENCE_SOURCE_QUERY:-}
+  CONFERENCE_SOURCE_SYSTEM: ${CONFERENCE_SOURCE_SYSTEM:-conference-db}
+  CONFERENCE_SOURCE_UNIVERSITY_MAP: ${CONFERENCE_SOURCE_UNIVERSITY_MAP:-}
+  CONFERENCE_SOURCE_TIMEOUT_SECONDS: ${CONFERENCE_SOURCE_TIMEOUT_SECONDS:-30}
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    volumes: [db_data:/var/lib/postgresql/data]
+    # No published port: only the API can reach the database.
+
+  migrate:
+    build: { context: ./backend, dockerfile: Dockerfile.prod }
+    environment: *api-env
+    command: ["alembic", "upgrade", "head"]
+    depends_on:
+      db: { condition: service_healthy }
+    restart: "no"
+
+  api:
+    build: { context: ./backend, dockerfile: Dockerfile.prod }
+    restart: unless-stopped
+    environment: *api-env
+    volumes: [files:/data]
+    depends_on:
+      db: { condition: service_healthy }
+      migrate: { condition: service_completed_successfully }
+
+  web:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.prod
+      args:
+        NEXT_PUBLIC_API_BASE_URL: https://${SITE_ADDRESS}/api
+    restart: unless-stopped
+    depends_on: [api]
+
+  proxy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    environment:
+      SITE_ADDRESS: ${SITE_ADDRESS}
+    ports: ["80:80", "443:443"]
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on: [web, api]
+
+volumes:
+  db_data:      # PostgreSQL data: back up with deploy/backup.sh
+  files:        # uploaded papers, posters, logos and generated PDFs: back up with deploy/backup.sh
+  caddy_data:   # HTTPS certificates
+  caddy_config:

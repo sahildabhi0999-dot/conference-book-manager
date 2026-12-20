@@ -1,0 +1,42 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-conferencebookmanager}
+      POSTGRES_USER: ${POSTGRES_USER:-cbm_dev}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-cbm_dev_password_change_me}
+    ports: ["5432:5432"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    volumes: [postgres_data:/var/lib/postgresql/data]
+  api:
+    build: ./backend
+    env_file: .env
+    environment:
+      DATABASE_URL: ${DATABASE_URL:-postgresql+psycopg://cbm_dev:cbm_dev_password_change_me@db:5432/conferencebookmanager}
+    ports: ["8000:8000"]
+    depends_on:
+      db:
+        condition: service_healthy
+    command: sh -c "alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload"
+    volumes: [./backend:/app]
+  mailpit:
+    # Local test inbox for development: catches every email the API sends (nothing leaves your
+    # computer). Inbox at http://localhost:8025. Point the API at it in .env (see .env.example).
+    image: axllent/mailpit:v1.27.10
+    ports: ["127.0.0.1:8025:8025", "127.0.0.1:1025:1025"]
+  web:
+    # The website runs as a production build, so pages open quickly. (The Next.js development server
+    # compiles each page the first time it is opened, which is slow, and slowest inside Docker on a
+    # Windows or macOS folder.) Rebuild after changing frontend code: docker compose up --build.
+    # For live reloading while editing the frontend, add docker-compose.dev.yml (see README).
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.prod
+    ports: ["3001:3000"]
+    depends_on: [api]
+volumes:
+  postgres_data:

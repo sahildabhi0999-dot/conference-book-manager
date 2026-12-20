@@ -1,0 +1,658 @@
+.wrap {
+  --ink: #0b4f55;
+  --rule: #d5e2e0;
+  --muted: #3e5457;
+  display: grid;
+  gap: 22px;
+  color: var(--ink);
+  font: 400 14px/1.5 var(--sans);
+}
+
+.wrap button:focus-visible,
+.wrap a:focus-visible,
+.wrap input:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.lede {
+  max-width: 68ch;
+  margin: 0;
+  color: #3e5457;
+  font: 400 17px/1.5 var(--sans);
+}
+
+.warning {
+  margin: 0;
+  padding: 10px 14px;
+  background: #fbefd0;
+  color: #6b5200;
+  font-size: 13px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  border: 1px solid var(--rule);
+  background: #ffffff;
+}
+
+.stats > div {
+  display: grid;
+  gap: 2px;
+  padding: 14px 20px;
+  border-right: 1px solid var(--rule);
+}
+
+.stats > div:last-child {
+  border-right: 0;
+}
+
+.stats b {
+  font: 400 28px/1.15 var(--serif);
+}
+
+.stats span {
+  color: var(--muted);
+  font-size: 13px;
+  letter-spacing: 0.01em;
+  text-transform: none;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+  padding: 22px;
+  border: 1px solid var(--rule);
+  background: #ffffff;
+}
+
+.step h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  text-transform: none;
+}
+
+.num {
+  display: inline-grid;
+  width: 22px;
+  height: 22px;
+  place-items: center;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  font-size: 11px;
+  letter-spacing: 0;
+}
+
+.hint {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.hint a {
+  color: var(--ink);
+}
+
+.toggle {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.btn {
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  justify-self: start;
+  border: 1px solid var(--ink);
+  background: transparent;
+  padding: 0 18px;
+  color: var(--ink);
+  cursor: pointer;
+  font: 500 12.5px var(--sans);
+  text-decoration: none;
+}
+
+.btn:hover:not(:disabled) {
+  background: #e3f1f0;
+}
+
+.btn:disabled {
+  cursor: default;
+  opacity: .4;
+}
+
+.primary {
+  background: var(--ink);
+  color: #fff;
+}
+
+.primary:hover:not(:disabled) {
+  background: #1d3336;
+}
+
+.progress {
+  height: 6px;
+  background: #d5e2e0;
+}
+
+.progress i {
+  display: block;
+  height: 100%;
+  background: var(--ink);
+  transition: width .2s;
+}
+
+.errorBox {
+  display: grid;
+  gap: 6px;
+  padding: 12px 14px;
+  border: 1px solid #a32020;
+  color: #8a1f1f;
+  font-size: 13px;
+}
+
+.errorBox ul,
+.errorBox p {
+  margin: 0;
+}
+
+.state {
+  display: grid;
+  justify-items: start;
+  gap: 14px;
+  margin: 0;
+  padding: 24px;
+  border: 1px solid var(--rule);
+  background: #fff;
+}
+
+.state p {
+  margin: 0;
+}
+
+/* ---------- Print layout: true A4 sheets, one per page ---------- */
+.printRoot {
+  display: none;
+}
+
+@media print {
+  .printRoot {
+    display: block;
+  }
+}
+
+.sheet {
+  position: relative;
+  display: flex;
+  width: 210mm;
+  height: 296.5mm;
+  flex-direction: column;
+  box-sizing: border-box;
+  overflow: hidden;
+  page: cbmbook;
+  break-after: page;
+  background: #fff;
+  color: #0f2a4a;
+}
+
+.sheet:last-child {
+  break-after: auto;
+}
+
+.cover {
+  justify-content: center;
+  padding: 30mm;
+  background: #0b4f55;
+  color: #fff;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.cover > div {
+  display: grid;
+  gap: 8mm;
+}
+
+.cover h1 {
+  margin: 0;
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.cover p,
+.cover small {
+  margin: 0;
+}
+
+.cover small {
+  font: 500 9pt Arial, sans-serif;
+  letter-spacing: 0.01em;
+  text-transform: none;
+}
+
+.centered {
+  justify-content: center;
+  text-align: center;
+}
+
+.centered > div {
+  display: grid;
+  gap: 6mm;
+}
+
+.centered small {
+  font: 500 9pt Arial, sans-serif;
+  letter-spacing: 0.01em;
+  text-transform: none;
+}
+
+.sheet h2 {
+  margin: 0 0 6mm;
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.sheet h5 {
+  margin: 6mm 0 2mm;
+  font: 600 9pt Arial, sans-serif;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.text {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  font-size: 10.5pt;
+  line-height: 1.5;
+}
+
+.text p {
+  margin: 0 0 2mm;
+}
+
+.text p b {
+  font-weight: 600;
+}
+
+.text p span {
+  color: #3e5457;
+}
+
+.body {
+  text-align: justify;
+  white-space: pre-line;
+  margin-bottom: 3.5mm !important;
+}
+
+.names {
+  color: #1d3336;
+}
+
+.pre {
+  white-space: pre-line;
+}
+
+.toc {
+  display: grid;
+  gap: 2.5mm;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.toc li {
+  display: flex;
+  align-items: baseline;
+  gap: 2mm;
+}
+
+.toc i {
+  flex: 1;
+  min-width: 6mm;
+  border-bottom: 1px dotted #3e5457;
+  transform: translateY(-.8mm);
+}
+
+.folio {
+  position: absolute;
+  right: 0;
+  bottom: 12mm;
+  left: 0;
+  color: #475569;
+  font: 500 9pt Arial, sans-serif;
+  text-align: center;
+}
+
+.posterSheet {
+  align-items: stretch;
+}
+
+.header {
+  display: grid;
+  flex: none;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: center;
+  gap: 3mm;
+  padding-bottom: 2mm;
+  font: 500 8pt/1.25 Arial, sans-serif;
+}
+
+.header span {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  overflow: hidden;
+}
+
+.header span:nth-child(2) {
+  justify-content: center;
+  text-align: center;
+}
+
+.header span:last-child {
+  justify-content: flex-end;
+}
+
+.header img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.rule {
+  flex: none;
+  width: 100%;
+  margin: 0 0 4mm;
+  border: 0;
+  border-top: .3mm solid #0b4f55;
+}
+
+.imgBox {
+  display: grid;
+  min-height: 0;
+  flex: 1;
+  place-items: center;
+  margin-bottom: 3mm;
+}
+
+.imgBox img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.caption {
+  display: grid;
+  flex: none;
+  gap: 1mm;
+  padding-top: 4mm;
+}
+
+.caption b {
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.footer {
+  display: grid;
+  flex: none;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 3mm;
+  margin-top: 4mm;
+  padding-top: 2mm;
+  font: 500 8pt/1.25 Arial, sans-serif;
+}
+
+.footerRule {
+  border-top: .3mm solid #0b4f55;
+}
+
+.infoBox {
+  min-height: 0;
+  flex: 1;
+  overflow: hidden;
+}
+
+/* ---- Server-generated PDF ---- */
+.server {
+  display: grid;
+  gap: 14px;
+  padding: 22px 24px;
+  border: 1px solid var(--ink);
+  background: #fff;
+}
+
+.serverHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px 24px;
+}
+
+.serverHead h2 {
+  margin: 0 0 4px;
+  font: 400 24px/1.15 var(--serif);
+}
+
+.serverHead .hint {
+  max-width: 62ch;
+}
+
+.serverOptions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
+
+.okBox {
+  margin: 0;
+  padding: 10px 14px;
+  border: 1px solid #4d8a5b;
+  color: #1f5a2a;
+  font-size: 13px;
+}
+
+.files {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.files li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 20px;
+  padding: 12px 0;
+  border-top: 1px solid var(--rule);
+}
+
+.files b {
+  display: block;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.files small {
+  color: var(--muted);
+}
+
+.fileActions {
+  display: flex;
+  gap: 8px;
+}
+
+.altHead {
+  margin: 12px 0 0;
+  font: 400 20px/1.2 var(--serif);
+  color: var(--muted);
+}
+
+/* ===== Navy & gold layer ===== */
+.btn {
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+/* ------------------------------------------------------------------ Poster session layer (peacock & marigold) */
+
+.stats {
+  gap: 12px;
+  border: 0;
+  background: transparent;
+}
+
+.stats > div {
+  padding: 16px 20px;
+  border: 0;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgb(11 79 85 / 8%);
+}
+
+.stats > div:nth-child(4n + 1) { background: #f5a623; }
+.stats > div:nth-child(4n + 2) { background: #8fd3ef; }
+.stats > div:nth-child(4n + 3) { background: #cdebd9; }
+.stats > div:nth-child(4n + 4) { background: #fde3da; }
+.stats > div:last-child { border-right: 0; }
+.stats b { color: #062f33; font: 400 30px/1.1 var(--display); }
+.stats span { color: rgb(6 47 51 / 80%); font-weight: 600; }
+
+.btn {
+  min-height: 42px;
+  padding: 0 18px;
+  border: 1.5px solid #0b4f55;
+  border-radius: 999px;
+  color: #0b4f55;
+  font: 600 14px/1 var(--sans);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.btn:hover:not(:disabled) {
+  background: #eef7f6;
+}
+
+.primary,
+.btn.primary {
+  border-color: #f5a623;
+  background: #f5a623;
+  color: #062f33;
+}
+
+.primary:hover:not(:disabled),
+.btn.primary:hover:not(:disabled) {
+  border-color: #e0920f;
+  background: #e0920f;
+  color: #062f33;
+}
+
+.step,
+.server {
+  border: 0;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgb(11 79 85 / 8%), 0 14px 32px -18px rgb(11 79 85 / 28%);
+}
+
+/* Committee pages: names at 11 pt, the same type sizes as the server PDF. */
+.committee {
+  --cm-size: 11pt;
+}
+
+/* Print sheets keep everything inside the page, like the server PDF:
+   long words wrap, header and footer text stays in its own slot (two lines at most),
+   and the poster image is fitted inside its box instead of pushing under the footer. */
+.sheet {
+  overflow-wrap: anywhere;
+}
+
+.header span {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+.header span:has(img) {
+  display: flex;
+}
+
+.header span:nth-child(2) {
+  text-align: center;
+}
+
+.header span:last-child {
+  text-align: right;
+}
+
+.headerNoCentre {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.imgBox {
+  position: relative;
+}
+
+.imgBox img {
+  position: absolute;
+  inset: 0;
+}
+
+.footer_left {
+  grid-template-columns: auto minmax(0, 1fr);
+}
+
+.footer_right {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.footerText {
+  display: -webkit-box;
+  min-width: 0;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
+
+.folioMark {
+  white-space: nowrap;
+}
+
+/* While printing is being set up, the sheets are laid out off screen so pages can measure themselves. */
+@media screen {
+  :global(body.cbm-printing) .printRoot {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: -10000px;
+    visibility: hidden;
+    pointer-events: none;
+  }
+}

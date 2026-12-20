@@ -1,0 +1,29 @@
+# HTTPS reverse proxy for docker-compose.prod.yml.
+# With a real domain in SITE_ADDRESS, Caddy obtains and renews certificates automatically.
+# Use SITE_ADDRESS=localhost for a local trial (Caddy then uses its own internal certificate).
+{$SITE_ADDRESS} {
+	encode gzip zstd
+
+	# The API is served under /api on the same origin as the web app.
+	handle_path /api/* {
+		request_body {
+			# Paper and poster uploads (posters: up to 200 MB per batch request).
+			max_size 250MB
+		}
+		reverse_proxy api:8000
+	}
+
+	handle {
+		reverse_proxy web:3000
+	}
+
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		-Server
+	}
+
+	log {
+		output stdout
+		format json
+	}
+}

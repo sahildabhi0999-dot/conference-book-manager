@@ -1,0 +1,6 @@
+.nav { display: flex; gap: 34px; padding: 0 0; border-bottom: 1px solid var(--rule, #d5e2e0); overflow-x: auto; margin-bottom: 24px; }
+.item { font: 500 13px var(--sans, Helvetica, Arial, sans-serif); padding: 16px 0 14px; text-decoration: none; color: var(--gray-7, #3e5457); border-bottom: 2px solid transparent; white-space: nowrap; margin-bottom: -1px; }
+.item:hover { color: var(--ink, #0b4f55); }
+.on { color: var(--ink, #0b4f55); border-bottom-color: var(--ink, #0b4f55); }
+.soon { color: var(--gray-5, #4a5e61); cursor: not-allowed; }
+.soon:hover { color: var(--gray-5, #4a5e61); }

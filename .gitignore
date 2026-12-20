@@ -1,0 +1,26 @@
+.env
+__pycache__/
+.pytest_cache/
+.coverage
+.venv/
+backend/.venv/
+backend/var/papers/
+frontend/node_modules/
+frontend/.next/
+*.pyc
+.andromity/
+.env.*
+!.env.example
+_env
+.venv*/
+backend/.venv*/
+var/
+backend/var/
+*.tsbuildinfo
+frontend/.next/
+coverage/
+!.env.production.example
+
+# End-to-end test output and packages
+e2e/out/
+e2e/node_modules/

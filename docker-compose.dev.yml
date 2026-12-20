@@ -1,0 +1,17 @@
+# Frontend live-reload mode, for editing the website's code. Use it together with docker-compose.yml:
+#
+#   docker compose -f docker-compose.yml -f docker-compose.dev.yml up --build
+#
+# The web container then runs the Next.js development server on your frontend folder: saved changes
+# appear without a rebuild, but each page is compiled the first time it is opened, so pages are much
+# slower than with docker-compose.yml alone.
+services:
+  web:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+      # Compiled pages are cached inside the container instead of being written back to the shared folder.
+      - /app/.next

@@ -1,0 +1,10 @@
+# Keep images small and never copy local data, caches or secrets into them.
+.venv*
+**/__pycache__
+**/*.pyc
+.pytest_cache
+var
+UsersHPDesktopcbmbackend.pytest-tmp
+.env
+.env.*
+_env

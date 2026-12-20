@@ -1,0 +1,1378 @@
+/*
+  ConferenceBookManager: shared interface theme.
+  Loaded after globals.css (app/layout.tsx); app/poster-session.css loads after this file and carries the
+  "Poster session" look (peacock & marigold, Rozha One headings over Hind text) for the workspace and account pages.
+
+  Palette (tokens in globals.css :root; the older --navy-* and --gold-* names now hold the new colours):
+    peacock  #0b4f55  structure, primary actions, headings
+    peacock-900 #083c41  dark surfaces
+    marigold #f5a623  the bright accent: main calls to action, active states, badges (with dark text)
+    marigold-text #8a5a00  marigold as text on light grounds
+    sky-blue #8fd3ef, mint #cdebd9, coral #f08a6e  poster colours for covers, tiles and illustrations
+  The book-page renderings (preview, poster preview, front-matter and template page mock-ups) keep
+  book typography and their own colours on purpose: they show what will print.
+  The platform admin panel has its own slate & teal console theme (.admin-theme, end of file).
+  Editors with their own stylesheets carry a "Poster session layer" at the end of their module CSS.
+*/
+
+/* ------------------------------------------------------------------ base */
+
+body {
+  background: var(--sky-50);
+  color: var(--slate);
+  font: 400 15px/1.55 var(--sans);
+}
+
+/* Interface headings are navy. Headings on rendered book pages (previews, print layouts)
+   keep the black or white the page itself sets, so the preview matches the PDF. */
+h1:not(:where([class*="_sheet"], [class*="_slot"], [class*="_info"], [class*="_paper"], [class*="_coverPreview"], [class*="_thumb"]) *),
+h2:not(:where([class*="_sheet"], [class*="_slot"], [class*="_info"], [class*="_paper"], [class*="_coverPreview"], [class*="_thumb"]) *),
+h3:not(:where([class*="_sheet"], [class*="_slot"], [class*="_info"], [class*="_paper"], [class*="_coverPreview"], [class*="_thumb"]) *) {
+  color: var(--navy);
+}
+
+:focus-visible {
+  outline: 2px solid var(--navy);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 5px rgb(245 166 35 / 35%);
+}
+
+::selection {
+  background: var(--gold-100);
+  color: var(--navy);
+}
+
+button,
+select,
+input,
+textarea {
+  border-radius: var(--radius-sm);
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+  border-radius: revert;
+  accent-color: var(--navy);
+}
+
+.skip-link {
+  position: absolute;
+  z-index: 100;
+  top: 10px;
+  left: -9999px;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--navy);
+  color: #fff;
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  left: 12px;
+}
+
+.eyebrow {
+  color: var(--gold-text);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+
+/* ------------------------------------------------------------------ app frame (university + admin) */
+
+.app-sidebar {
+  width: 268px;
+  padding: 22px 16px 18px;
+  border-right: 0;
+  background:
+    radial-gradient(120% 60% at 0% 0%, rgb(245 166 35 / 12%), transparent 60%),
+    linear-gradient(180deg, var(--navy-900), var(--navy-950));
+  color: #dbe4f0;
+}
+
+.app-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 8px;
+  color: #fff;
+  font: 500 18px/1.15 var(--sans);
+}
+
+.app-brand-light {
+  color: var(--gold-300);
+  font-style: italic;
+}
+
+.app-brand-mark {
+  display: inline-grid;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border: 1px solid rgb(227 199 106 / 70%);
+  border-radius: 9px;
+  background: linear-gradient(145deg, #d8b54a, #a8841b);
+  color: var(--navy-950);
+  font: 700 13px/1 var(--sans);
+  letter-spacing: 0.04em;
+}
+
+.app-org {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 22px 0 18px;
+  padding: 12px;
+  border: 1px solid rgb(255 255 255 / 9%);
+  border-radius: var(--radius);
+  background: rgb(255 255 255 / 5%);
+}
+
+.app-org-badge {
+  display: inline-grid;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--sky);
+  color: var(--navy);
+  font: 700 13px/1 var(--sans);
+}
+
+.app-org-text {
+  display: grid;
+  min-width: 0;
+}
+
+.app-org-text strong {
+  overflow: hidden;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.app-org-text small {
+  color: var(--gold-300);
+  font-size: 12px;
+  letter-spacing: 0.03em;
+}
+
+.app-sidebar-label {
+  margin: 26px 8px 10px;
+  color: #9fb0c8;
+}
+
+.app-sidebar nav {
+  gap: 4px;
+}
+
+.app-sidebar .nav-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 8px;
+  color: #c9d5e5;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.app-sidebar .nav-link:hover {
+  background: rgb(255 255 255 / 7%);
+  color: #fff;
+}
+
+.app-sidebar .nav-link-active,
+.app-sidebar .nav-link[aria-current="page"] {
+  position: relative;
+  background: rgb(245 166 35 / 16%);
+  color: #fff;
+  font-weight: 600;
+}
+
+.app-sidebar .nav-link-active::before,
+.app-sidebar .nav-link[aria-current="page"]::before {
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  left: 0;
+  width: 3px;
+  border-radius: 3px;
+  background: var(--gold);
+  content: "";
+}
+
+.app-nav-icon {
+  display: inline-grid;
+  width: 22px;
+  place-items: center;
+  color: var(--gold-300);
+  font-size: 14px;
+}
+
+.app-sidebar :focus-visible {
+  outline-color: var(--gold-300);
+}
+
+.app-account,
+.app-sidebar .sidebar-foot {
+  gap: 6px;
+  padding: 14px 12px 4px;
+  border-top: 1px solid rgb(255 255 255 / 10%);
+  color: #c9d5e5;
+}
+
+.app-sidebar .sidebar-foot .eyebrow {
+  color: #9fb0c8;
+}
+
+.app-sidebar .sidebar-foot strong {
+  color: #fff;
+}
+
+.university-role-badge {
+  justify-self: start;
+  padding: 4px 10px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--gold);
+  color: var(--navy-950);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.university-account-email {
+  overflow: hidden;
+  max-width: 100%;
+  color: #dbe4f0;
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.app-account-actions {
+  display: flex;
+  gap: 16px;
+  margin-top: 4px;
+}
+
+.app-sidebar .text-button {
+  border-bottom-color: rgb(255 255 255 / 25%);
+  color: #fff;
+  font-size: 13px;
+}
+
+.app-sidebar .text-button:hover:not(:disabled) {
+  border-bottom-color: var(--gold);
+  color: var(--gold-300);
+}
+
+.app-main {
+  margin-left: 268px;
+  background: var(--sky-50);
+}
+
+.app-topbar {
+  min-height: 60px;
+  padding: 0 32px;
+  border-bottom: 1px solid var(--line);
+  background: rgb(255 255 255 / 94%);
+  backdrop-filter: blur(8px);
+  box-shadow: var(--shadow-sm);
+}
+
+.app-topbar-crumbs {
+  min-width: 0;
+  flex: 1;
+}
+
+.app-topbar-crumbs .cbm-crumbs {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.app-topbar-tools {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.app-scrim {
+  display: none;
+}
+
+.app-topbar .menu-toggle {
+  border-color: var(--line);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--navy);
+  font-weight: 600;
+}
+
+.cbm-jump-button {
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--navy);
+  font-weight: 600;
+}
+
+.cbm-jump-button:hover {
+  border-color: var(--navy);
+}
+
+.cbm-jump-panel {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.cbm-jump-col p {
+  color: var(--gold-text);
+}
+
+.university-frame .university-page-content {
+  min-height: calc(100vh - 60px);
+}
+
+.university-readonly-banner {
+  margin: 0;
+  padding: 10px 32px;
+  border: 0;
+  border-bottom: 1px solid #ecd98f;
+  background: var(--gold-100);
+  color: #5c470b;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* The admin pages already sit in page-content. */
+.app-main .page-content {
+  padding: 0 32px 64px;
+}
+
+@media (max-width: 1080px) {
+  .app-sidebar {
+    width: 240px;
+  }
+
+  .app-main {
+    margin-left: 240px;
+  }
+}
+
+@media (max-width: 760px) {
+  .app-main {
+    margin-left: 0;
+  }
+
+  .app-topbar {
+    padding: 0 14px;
+  }
+
+  .app-topbar .menu-toggle {
+    display: inline-flex;
+  }
+
+  .app-scrim {
+    position: fixed;
+    z-index: 35;
+    inset: 0;
+    display: block;
+    border: 0;
+    border-radius: 0;
+    background: rgb(6 47 51 / 45%);
+  }
+
+  .app-topbar-crumbs {
+    overflow: hidden;
+  }
+
+  /* One line on phones: the parent page and the current page. */
+  .app-topbar-crumbs .cbm-crumbs ol {
+    flex-wrap: nowrap;
+  }
+
+  .app-topbar-crumbs .cbm-crumbs li:not(:nth-last-child(-n + 2)) {
+    display: none;
+  }
+
+  .app-topbar-crumbs .cbm-crumbs li:nth-last-child(2)::before {
+    display: none;
+  }
+
+  .app-topbar-crumbs .cbm-crumbs li {
+    min-width: 0;
+    flex: 0 1 auto;
+  }
+
+  .app-topbar-crumbs .cbm-crumbs li > * {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .university-readonly-banner {
+    padding: 10px 16px;
+  }
+
+  .app-main .page-content {
+    padding: 0 16px 48px;
+  }
+}
+
+/* The old top-bar navigation rules must not apply inside the sidebar. */
+.app-sidebar .university-nav {
+  display: grid;
+  justify-content: stretch;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+}
+
+.app-sidebar .university-nav-link {
+  padding: 10px 12px;
+  border-bottom: 0;
+  font-size: 14px;
+}
+
+.app-sidebar .university-account {
+  display: grid;
+  justify-content: stretch;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.app-sidebar .university-account-email {
+  max-width: 100%;
+}
+
+/* Pages that use the plain content column (records, staff, conference details, admin). */
+.university-page-content > .content-wrap {
+  padding: 0 32px 64px;
+}
+
+@media (max-width: 760px) {
+  .app-sidebar .university-nav,
+  .app-sidebar .university-account {
+    display: grid;
+  }
+
+  .university-page-content > .content-wrap {
+    padding: 0 16px 48px;
+  }
+}
+
+/* Panels and cards inside the workspace screens (component styles keep their own layout). */
+[class*="_panel"]:not([class*="_panelHead"]),
+[class*="_card"],
+[class*="_statCard"] {
+  border-radius: var(--radius);
+}
+
+/* ------------------------------------------------------------------ headings, buttons, forms */
+
+.page-heading {
+  padding: 34px 0 22px;
+  border-bottom: 1px solid var(--line);
+}
+
+.page-heading h1 {
+  color: var(--navy);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.page-heading h1::after {
+  display: block;
+  width: 56px;
+  height: 3px;
+  margin-top: 14px;
+  border-radius: 3px;
+  background: var(--gold);
+  content: "";
+}
+
+.page-lede {
+  color: #3e5457;
+  font-size: 15px;
+}
+
+.button {
+  min-height: 42px;
+  padding: 10px 18px;
+  border: 1px solid var(--navy);
+  border-radius: 8px;
+  color: var(--navy);
+  font-size: 14px;
+  letter-spacing: 0.01em;
+}
+
+.button:hover:not(:disabled) {
+  background: var(--sky);
+  color: var(--navy);
+}
+
+.button-primary {
+  background: var(--navy);
+  color: #fff;
+  box-shadow: 0 6px 14px -8px rgb(11 79 85 / 70%);
+}
+
+.button-primary:hover:not(:disabled) {
+  background: var(--navy-700);
+  color: #fff;
+}
+
+.text-button {
+  border-bottom-color: var(--gold-300);
+  color: var(--navy);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.text-button:hover:not(:disabled) {
+  border-bottom-color: var(--navy);
+}
+
+.field-label {
+  color: var(--navy);
+  font-size: 13px;
+}
+
+.field-label input,
+.field-label select,
+.field-label textarea {
+  border-color: #b9cbc9;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.field-label input:focus,
+.field-label select:focus,
+.field-label textarea:focus {
+  border-color: var(--navy);
+  outline: 2px solid rgb(245 166 35 / 45%);
+  outline-offset: 1px;
+}
+
+.field-hint {
+  color: #4a5e61;
+}
+
+/* ------------------------------------------------------------------ cards, tables, states */
+
+.table-panel,
+.form-panel,
+.detail-panel,
+.dashboard-panel {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #fff;
+  box-shadow: var(--shadow);
+}
+
+.table-panel {
+  overflow: hidden;
+}
+
+thead {
+  background: var(--sky);
+}
+
+th {
+  color: var(--navy);
+  font-weight: 600;
+}
+
+tbody tr:hover {
+  background: var(--sky-50);
+}
+
+.status-pill {
+  border-radius: 999px;
+  border-color: var(--line);
+  background: var(--sky);
+  color: var(--navy);
+}
+
+.notice {
+  border: 1px solid #bcd3ec;
+  border-left: 4px solid var(--navy);
+  border-radius: var(--radius-sm);
+  background: #eef4fb;
+  color: var(--navy);
+}
+
+.error-panel,
+.form-error {
+  border-radius: var(--radius-sm);
+}
+
+.loading-panel {
+  border-radius: var(--radius);
+}
+
+.empty-state h2 {
+  color: var(--navy);
+}
+
+.filter-bar {
+  padding: 14px 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #fff;
+}
+
+.center-state {
+  background:
+    radial-gradient(60% 50% at 50% 0%, rgb(245 166 35 / 12%), transparent 70%),
+    var(--sky-50);
+  color: var(--navy);
+}
+
+/* ------------------------------------------------------------------ university dashboard */
+
+.dash {
+  width: min(100%, 1280px);
+  margin: 0 auto;
+  padding: 28px 32px 72px;
+}
+
+.dash-hero {
+  position: relative;
+  display: grid;
+  overflow: hidden;
+  align-items: end;
+  gap: 28px;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  padding: clamp(26px, 4vw, 44px);
+  border-radius: 16px;
+  background:
+    radial-gradient(70% 90% at 100% 0%, rgb(245 166 35 / 26%), transparent 60%),
+    linear-gradient(135deg, var(--navy) 0%, var(--navy-900) 70%);
+  box-shadow: 0 18px 40px -24px rgb(8 60 65 / 80%);
+  color: #fff;
+}
+
+.dash-hero::after {
+  position: absolute;
+  right: -60px;
+  bottom: -60px;
+  width: 260px;
+  height: 260px;
+  border: 1px solid rgb(227 199 106 / 30%);
+  border-radius: 50%;
+  box-shadow: 0 0 0 26px rgb(227 199 106 / 6%), 0 0 0 52px rgb(227 199 106 / 4%);
+  content: "";
+  pointer-events: none;
+}
+
+.dash-kicker {
+  margin: 0 0 8px;
+  color: var(--gold-300);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.dash-hero h1 {
+  margin: 0;
+  color: #fff;
+  font: 500 clamp(32px, 3.6vw, 48px)/1.05 var(--serif);
+  letter-spacing: -0.02em;
+}
+
+.dash-lede {
+  max-width: 52ch;
+  margin: 14px 0 0;
+  color: #d4deeb;
+  font-size: 15px;
+}
+
+.dash-stats {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
+}
+
+.dash-stats div {
+  padding: 14px 16px;
+  border: 1px solid rgb(255 255 255 / 12%);
+  border-radius: 12px;
+  background: rgb(255 255 255 / 7%);
+}
+
+.dash-stats dt {
+  color: #b9c7da;
+  font-size: 12px;
+}
+
+.dash-stats dd {
+  margin: 4px 0 0;
+  color: var(--gold-300);
+  font: 500 26px/1.1 var(--serif);
+}
+
+.dash-toolbar {
+  display: grid;
+  align-items: end;
+  gap: 14px;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr) auto;
+  margin-top: 22px;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #fff;
+  box-shadow: var(--shadow-sm);
+}
+
+.dash-field {
+  display: grid;
+  gap: 6px;
+  color: var(--navy);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.dash-field input,
+.dash-field select {
+  width: 100%;
+  min-height: 42px;
+  padding: 8px 12px;
+  border: 1px solid #b9cbc9;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--slate);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.dash-field input:focus,
+.dash-field select:focus {
+  border-color: var(--navy);
+  outline: 2px solid rgb(245 166 35 / 45%);
+  outline-offset: 1px;
+}
+
+.dash-count {
+  display: grid;
+  margin: 0;
+  padding-bottom: 4px;
+  color: #4a5e61;
+  font-size: 12px;
+  text-align: right;
+}
+
+.dash-count strong {
+  color: var(--navy);
+  font-size: 15px;
+}
+
+.dash-source {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 14px 2px 18px;
+  color: #3e5457;
+  font-size: 13px;
+}
+
+.dash-source-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 0 3px rgb(245 166 35 / 20%);
+}
+
+.dash-grid {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 520px), 1fr));
+}
+
+.dash-card {
+  display: grid;
+  gap: 22px;
+  grid-template-columns: 112px minmax(0, 1fr);
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: var(--shadow);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.dash-card:hover {
+  border-color: #b9c8dc;
+  box-shadow: 0 1px 2px rgb(11 79 85 / 6%), 0 18px 36px -18px rgb(11 79 85 / 30%);
+}
+
+.dash-cover {
+  width: 112px;
+  justify-self: start;
+}
+
+.dash-card-body {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+}
+
+.dash-card-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.dash-year {
+  color: var(--gold-text);
+  font: 600 14px/1 var(--sans);
+  letter-spacing: 0.04em;
+}
+
+.dash-status {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #e3f1e7;
+  color: #24613a;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.dash-status-archived {
+  background: var(--sky);
+  color: #3e5457;
+}
+
+.dash-card h2 {
+  margin: 10px 0 6px;
+  color: var(--navy);
+  font: 500 22px/1.2 var(--serif);
+  letter-spacing: -0.01em;
+}
+
+.dash-caption {
+  margin: 0;
+  color: #3e5457;
+  font-size: 14px;
+}
+
+.dash-card-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 16px;
+  color: #4a5e61;
+  font-size: 13px;
+}
+
+.dash-card-foot b {
+  color: var(--navy);
+}
+
+.dash-open {
+  display: inline-flex;
+  min-height: 38px;
+  align-items: center;
+  padding: 0 16px;
+  border-radius: 8px;
+  background: var(--navy);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.dash-open:hover {
+  background: var(--navy-700);
+}
+
+.dash-empty {
+  padding: 40px;
+  border: 1px dashed #b9c8dc;
+  border-radius: 14px;
+  background: #fff;
+  text-align: center;
+}
+
+.dash-empty h2 {
+  margin: 0 0 6px;
+  font: 500 24px/1.2 var(--serif);
+}
+
+.dash-empty p {
+  margin: 0;
+  color: #3e5457;
+}
+
+.dash-endnote {
+  margin: 22px 2px 0;
+  color: #4a5e61;
+  font-size: 13px;
+}
+
+/* Book covers on the dashboard: navy, white with gold rule, and gold-on-navy. */
+.university-book-cover-0 {
+  background: linear-gradient(160deg, var(--navy-700), var(--navy-900));
+  color: #fdebc8;
+}
+
+.university-book-cover-1 {
+  background: #fff;
+  color: var(--navy);
+  box-shadow: inset 0 0 0 1px var(--line), inset 0 4px 0 var(--gold), 3px 0 0 -1px #b9cbc9, 6px 0 0 -2px #e3f1f0;
+}
+
+.university-book-cover-2 {
+  background: linear-gradient(160deg, #6f5410, #3c2d06);
+  color: #fdf6df;
+}
+
+@media (max-width: 980px) {
+  .dash-hero,
+  .dash-toolbar {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dash-count {
+    text-align: left;
+  }
+}
+
+@media (max-width: 560px) {
+  .dash {
+    padding: 16px 14px 48px;
+  }
+
+  .dash-card {
+    gap: 16px;
+    grid-template-columns: 76px minmax(0, 1fr);
+    padding: 16px;
+  }
+
+  .dash-cover {
+    width: 76px;
+  }
+
+  .dash-card h2 {
+    font-size: 19px;
+  }
+}
+
+/* ------------------------------------------------------------------ sign-in and account pages */
+
+.university-login .login-aside,
+.lg-art {
+  background:
+    radial-gradient(80% 60% at 90% 10%, rgb(245 166 35 / 22%), transparent 60%),
+    linear-gradient(155deg, var(--navy) 0%, var(--navy-950) 80%);
+}
+
+.university-login .login-aside .eyebrow,
+.university-login .login-edition,
+.university-login .login-aside-footer,
+.lg-art .lbl,
+.lg-foot {
+  color: var(--gold-300);
+}
+
+.university-login .login-aside h1,
+.lg-word {
+  color: #fff;
+}
+
+.university-login .login-aside-note,
+.lg-line {
+  color: #d4deeb;
+}
+
+.publication-sheet-front {
+  border-color: rgb(227 199 106 / 75%);
+  background: var(--navy-700);
+}
+
+.publication-sheet-back {
+  background: #fdf6df;
+}
+
+.university-login .login-panel,
+.lg-form {
+  background:
+    radial-gradient(60% 40% at 100% 0%, rgb(232 238 246 / 90%), transparent 70%),
+    #fff;
+}
+
+.university-login .login-form-wrap h2,
+.lg-form h1,
+.lg-form h2 {
+  color: var(--navy);
+}
+
+.university-login .login-form-wrap .field-label {
+  color: var(--navy);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.university-login .login-form-wrap .field-label input {
+  border-color: #b9cbc9;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.university-login .login-form-wrap .field-label input:focus {
+  border-color: var(--navy);
+  box-shadow: 0 0 0 3px rgb(245 166 35 / 30%);
+}
+
+.university-login .login-form-wrap .password-toggle {
+  font-size: 12px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.university-login .login-footnote a,
+.login-footnote a {
+  color: var(--navy);
+  text-decoration-color: var(--gold);
+  text-decoration-thickness: 2px;
+}
+
+.lg-form .inp,
+.lg-form input {
+  border-radius: 8px;
+}
+
+.btn.primary,
+.lg-form .btn.primary {
+  border-radius: 8px;
+  background: var(--navy);
+}
+
+@media print {
+  .app-sidebar,
+  .app-topbar,
+  .university-readonly-banner {
+    display: none !important;
+  }
+
+  .app-main {
+    margin-left: 0;
+  }
+}
+
+.lg-form .inp,
+.lg-form input[type="email"],
+.lg-form input[type="password"],
+.lg-form input[type="text"] {
+  min-height: 46px;
+  padding: 10px 12px;
+  border: 1px solid #b9cbc9;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.lg-form .inp:focus,
+.lg-form input:focus {
+  border-color: var(--navy);
+  box-shadow: 0 0 0 3px rgb(245 166 35 / 30%);
+}
+
+.lg-form .lbl,
+.lg-art .lbl {
+  letter-spacing: 0.02em;
+  text-transform: none;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.lg-form .lbl {
+  color: var(--navy);
+}
+
+/* ==================================================================
+   Platform admin: slate & teal console.
+   The university workspace is editorial (navy, gold, serif headings). The admin panel is an
+   operator's console: graphite frame, teal accent, compact sans-serif headings, so it is always
+   clear which side of the platform you are working on.
+     graphite #13202c  headings, frame      teal #14b8a6  accents on graphite (7.9:1)
+     teal-700 #0f766e  actions, teal text on white (5.4:1)      mist #f1f4f7  page background
+   ================================================================== */
+
+.admin-theme {
+  --navy: #13202c;
+  --navy-700: #233547;
+  --navy-900: #172330;
+  --navy-950: #0e1720;
+  --gold: #14b8a6;
+  --gold-300: #5eead4;
+  --gold-100: #ccfbf1;
+  --gold-text: #0f766e;
+  --sky: #e5ebf0;
+  --sky-50: #f1f4f7;
+  --line: #d6dee6;
+  --teal-700: #0f766e;
+  --teal-800: #115e59;
+  color: #1f2a37;
+}
+
+.admin-theme :focus-visible {
+  outline-color: var(--navy);
+  box-shadow: 0 0 0 5px rgb(20 184 166 / 35%);
+}
+
+.admin-theme ::selection {
+  background: var(--gold-100);
+  color: var(--navy);
+}
+
+/* Compact sans-serif headings instead of the editorial serif. */
+.admin-theme h1,
+.admin-theme h2,
+.admin-theme h3,
+.admin-theme .page-heading h1 {
+  font-family: var(--sans);
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+
+.admin-theme .page-heading {
+  padding: 28px 0 18px;
+}
+
+.admin-theme .page-heading h1 {
+  font-size: clamp(28px, 3vw, 36px);
+  line-height: 1.1;
+}
+
+.admin-theme .page-heading h1::after {
+  width: 40px;
+  margin-top: 12px;
+}
+
+.admin-theme .section-heading h2,
+.admin-theme .dashboard-panel h2 {
+  font-size: 20px;
+}
+
+/* Frame */
+.admin-theme .app-sidebar {
+  border-top: 3px solid var(--gold);
+  background:
+    radial-gradient(110% 50% at 0% 0%, rgb(20 184 166 / 14%), transparent 60%),
+    linear-gradient(180deg, var(--navy-900), var(--navy-950));
+}
+
+.admin-theme .app-brand {
+  font-family: var(--sans);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.admin-theme .app-brand-light {
+  font-style: normal;
+}
+
+.admin-theme .app-brand-mark {
+  border-color: rgb(94 234 212 / 60%);
+  background: linear-gradient(145deg, #2dd4bf, #0f766e);
+  color: #fff;
+}
+
+.admin-console-tag {
+  display: inline-flex;
+  align-self: flex-start;
+  justify-self: start;
+  width: fit-content;
+  margin: 20px 8px 14px;
+  padding: 4px 10px;
+  border: 1px solid rgb(94 234 212 / 35%);
+  border-radius: 999px;
+  background: rgb(20 184 166 / 10%);
+  color: var(--gold-300);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.admin-theme .app-sidebar .nav-link-active,
+.admin-theme .app-sidebar .nav-link[aria-current="page"] {
+  background: rgb(20 184 166 / 14%);
+}
+
+.admin-theme .app-topbar {
+  box-shadow: inset 0 3px 0 var(--gold), var(--shadow-sm);
+}
+
+.admin-theme .topbar-user span {
+  color: #475569;
+  font-size: 13px;
+}
+
+/* Actions */
+.admin-theme .button-primary {
+  border-color: var(--teal-700);
+  background: var(--teal-700);
+  box-shadow: 0 6px 14px -8px rgb(15 118 110 / 70%);
+}
+
+.admin-theme .button-primary:hover:not(:disabled) {
+  border-color: var(--teal-800);
+  background: var(--teal-800);
+}
+
+.admin-theme .text-link,
+.admin-theme .login-footnote a {
+  color: var(--teal-700);
+}
+
+.admin-theme .field-label input:focus,
+.admin-theme .field-label select:focus,
+.admin-theme .field-label textarea:focus {
+  border-color: var(--teal-700);
+  outline-color: rgb(20 184 166 / 45%);
+}
+
+/* Summary cards: numbers set in the sans face, like an instrument panel. */
+.admin-theme .summary-card {
+  min-height: 140px;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--gold);
+  border-radius: var(--radius);
+  background: #fff;
+  box-shadow: var(--shadow-sm);
+}
+
+.admin-theme .summary-card > strong {
+  color: var(--navy);
+  font: 650 clamp(32px, 3.4vw, 42px)/1 var(--sans);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+}
+
+.admin-theme .summary-card-attention {
+  border-top-color: #d97706;
+}
+
+.admin-theme .summary-card .eyebrow {
+  color: #475569;
+}
+
+.admin-theme .compact-list li {
+  border-color: var(--line);
+}
+
+/* Tables and states */
+.admin-theme thead {
+  background: #eef2f5;
+}
+
+.admin-theme th {
+  color: #334155;
+}
+
+.admin-theme .status-pill {
+  border-color: #99e2d8;
+  background: #e6f7f4;
+  color: var(--teal-800);
+}
+
+.admin-theme .notice {
+  border-color: #b5e4dc;
+  border-left-color: var(--teal-700);
+  background: #effaf8;
+  color: #134e4a;
+}
+
+.admin-theme.center-state {
+  background:
+    radial-gradient(60% 50% at 50% 0%, rgb(20 184 166 / 12%), transparent 70%),
+    var(--sky-50);
+}
+
+.admin-theme .filter-bar {
+  background: #fff;
+}
+
+/* Admin sign-in */
+.admin-login.admin-theme .login-aside {
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(rgb(94 234 212 / 6%) 1px, transparent 1px) 0 0 / 40px 40px,
+    linear-gradient(90deg, rgb(94 234 212 / 6%) 1px, transparent 1px) 0 0 / 40px 40px,
+    radial-gradient(80% 60% at 90% 10%, rgb(20 184 166 / 26%), transparent 60%),
+    linear-gradient(160deg, #172330, #0e1720);
+  color: #fff;
+}
+
+.admin-login.admin-theme .login-aside .eyebrow {
+  color: var(--gold-300);
+}
+
+.admin-login.admin-theme .login-aside-note {
+  color: #a9b8c7;
+}
+
+.admin-login.admin-theme .login-aside h1 {
+  max-width: 12ch;
+  color: #fff;
+  font: 650 clamp(40px, 5vw, 64px)/1.04 var(--sans);
+  letter-spacing: -0.035em;
+}
+
+.admin-login-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #fff;
+  font: 600 16px/1 var(--sans);
+}
+
+.admin-login.admin-theme .login-panel {
+  background: var(--sky-50);
+}
+
+.admin-login.admin-theme .login-form-wrap {
+  padding: 34px;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--gold);
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: var(--shadow);
+}
+
+.admin-login.admin-theme .login-form-wrap h2 {
+  color: var(--navy);
+  font: 650 32px/1.1 var(--sans);
+  letter-spacing: -0.02em;
+}
+
+.admin-login.admin-theme .muted,
+.admin-login.admin-theme .login-footnote {
+  color: #475569;
+}
+
+@media (max-width: 760px) {
+  .admin-login.admin-theme .login-form-wrap {
+    padding: 22px;
+  }
+}

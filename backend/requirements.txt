@@ -1,0 +1,24 @@
+# Runtime
+# Security upgrades (Dec 2026): fastapi/starlette, PyJWT, python-multipart, pypdf, Pillow and
+# pytest were moved past versions with published advisories (checked with pip-audit).
+fastapi==0.165.0
+uvicorn[standard]==0.34.0
+SQLAlchemy==2.0.38
+alembic==1.14.1
+psycopg[binary]==3.2.4
+pydantic-settings==2.7.1
+bcrypt==5.0.0
+PyJWT==2.15.1
+email-validator==2.2.0
+python-multipart==0.0.34
+python-docx==1.1.2
+pypdf==6.21.4
+Pillow==13.0.0
+reportlab==4.2.5
+# Server-side calls to the payment gateway (Razorpay); also used by the tests.
+httpx==0.28.1
+
+# Tests
+# Kept in this file (not a separate dev-requirements) because `docker compose run --rm api
+# pytest` installs requirements.txt inside the api image and must have pytest available.
+pytest==9.2.0

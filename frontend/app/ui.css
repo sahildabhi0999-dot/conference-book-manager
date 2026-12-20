@@ -1,0 +1,174 @@
+/*
+ * shadcn/ui on Tailwind CSS v4, themed with the existing "Poster session" palette.
+ *
+ * - Tailwind's reset (preflight) is left out, so pages that do not use the components look exactly as before.
+ * - Utilities are !important so the components keep their look next to the older global stylesheets.
+ * - Theme variables are prefixed --ui-* because the older stylesheets already use --muted, --radius and others.
+ */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) important;
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --ui-background: #f5f8f7;
+  --ui-foreground: #1d3336;
+  --ui-card: #ffffff;
+  --ui-card-foreground: #1d3336;
+  --ui-popover: #ffffff;
+  --ui-popover-foreground: #1d3336;
+  /* Main action: marigold with peacock-black text, as on "Upload papers", "Create PDF" and "Choose a plan". */
+  --ui-primary: #f5a623;
+  --ui-primary-hover: #e0920f;
+  --ui-primary-foreground: #062f33;
+  /* Solid peacock: "Sign in", the current tab and other confirming actions. */
+  --ui-brand: #0b4f55;
+  --ui-brand-hover: #0f6169;
+  --ui-brand-foreground: #ffffff;
+  /* Outline buttons: white with a peacock label. */
+  --ui-outline: #ffffff;
+  --ui-outline-foreground: #0b4f55;
+  --ui-outline-border: #d5e2e0;
+  --ui-outline-hover-border: #0b4f55;
+  --ui-secondary: #eef7f6;
+  --ui-secondary-foreground: #0b4f55;
+  --ui-muted: #eef7f6;
+  --ui-muted-foreground: #3e5457;
+  --ui-accent: #eef7f6;
+  --ui-accent-foreground: #0b4f55;
+  --ui-destructive: #8a1f1f;
+  --ui-destructive-hover: #6f1818;
+  --ui-destructive-foreground: #ffffff;
+  --ui-border: #d5e2e0;
+  --ui-input: #b9cbc9;
+  --ui-ring: #0b4f55;
+  --ui-overlay: rgb(6 47 51 / 55%);
+  --ui-button-radius: 999px;
+  --ui-control-radius: 10px;
+  --ui-panel-radius: 16px;
+}
+
+/* The platform admin area keeps its own teal-and-navy look and squarer buttons. */
+.admin-theme,
+.admin-login {
+  --ui-foreground: #13202c;
+  --ui-primary: #0f766e;
+  --ui-primary-hover: #115e59;
+  --ui-primary-foreground: #ffffff;
+  --ui-brand: #13202c;
+  --ui-brand-hover: #1f3346;
+  --ui-outline-foreground: #13202c;
+  --ui-outline-hover-border: #13202c;
+  --ui-secondary: #e6f4f2;
+  --ui-secondary-foreground: #0f766e;
+  --ui-accent: #e6f4f2;
+  --ui-accent-foreground: #0f766e;
+  --ui-ring: #13202c;
+  --ui-button-radius: 8px;
+  --ui-control-radius: 8px;
+}
+
+@theme inline {
+  --color-background: var(--ui-background);
+  --color-foreground: var(--ui-foreground);
+  --color-card: var(--ui-card);
+  --color-card-foreground: var(--ui-card-foreground);
+  --color-popover: var(--ui-popover);
+  --color-popover-foreground: var(--ui-popover-foreground);
+  --color-primary: var(--ui-primary);
+  --color-primary-hover: var(--ui-primary-hover);
+  --color-primary-foreground: var(--ui-primary-foreground);
+  --color-brand: var(--ui-brand);
+  --color-brand-hover: var(--ui-brand-hover);
+  --color-brand-foreground: var(--ui-brand-foreground);
+  --color-outline: var(--ui-outline);
+  --color-outline-foreground: var(--ui-outline-foreground);
+  --color-outline-border: var(--ui-outline-border);
+  --color-outline-hover-border: var(--ui-outline-hover-border);
+  --color-secondary: var(--ui-secondary);
+  --color-secondary-foreground: var(--ui-secondary-foreground);
+  --color-muted: var(--ui-muted);
+  --color-muted-foreground: var(--ui-muted-foreground);
+  --color-accent: var(--ui-accent);
+  --color-accent-foreground: var(--ui-accent-foreground);
+  --color-destructive: var(--ui-destructive);
+  --color-destructive-hover: var(--ui-destructive-hover);
+  --color-destructive-foreground: var(--ui-destructive-foreground);
+  --color-border: var(--ui-border);
+  --color-input: var(--ui-input);
+  --color-ring: var(--ui-ring);
+  --color-overlay: var(--ui-overlay);
+  --color-marigold: #f5a623;
+  --color-peacock: #0b4f55;
+  --color-peacock-950: #062f33;
+  --color-peacock-50: #eef7f6;
+  --font-sans: "Hind", "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Rozha One", "Iowan Old Style", Georgia, serif;
+  /* Literal values: the older stylesheets define --radius-sm and --shadow-sm with other meanings. */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-xl: 14px;
+  --radius-2xl: 16px;
+  --radius-button: var(--ui-button-radius);
+  --radius-control: var(--ui-control-radius);
+  --radius-panel: var(--ui-panel-radius);
+  --shadow-xs: 0 1px 2px rgb(11 79 85 / 6%);
+  --shadow-sm: 0 1px 3px rgb(11 79 85 / 10%);
+  --shadow-md: 0 6px 16px rgb(11 79 85 / 12%);
+  --shadow-lg: 0 18px 40px rgb(6 47 51 / 18%);
+}
+
+/* Without Tailwind's reset, the components start from a known box model and border. */
+[data-slot] {
+  box-sizing: border-box;
+  border-color: var(--ui-border);
+}
+
+[data-slot] *,
+[data-slot]::before,
+[data-slot]::after {
+  box-sizing: border-box;
+}
+
+/* Buttons lay out their icon and label in a row. Zero specificity, so page rules such as
+   "hide the menu button on wide screens" still apply. */
+:where([data-slot="button"]) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Accordion and collapsible headings start as plain text buttons; zero specificity, so page styles win. */
+:where([data-slot="accordion-trigger"], [data-slot="collapsible-trigger"]) {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+}
+
+/* Animated "…" for loading states (components/ui/loading.tsx). */
+@keyframes ui-dot {
+  0%, 80%, 100% { opacity: 0.25; transform: translateY(0); }
+  40% { opacity: 1; transform: translateY(-2px); }
+}
+
+.ui-dots > span {
+  display: inline-block;
+  animation: ui-dot 1.2s infinite ease-in-out;
+}
+
+.ui-dots > span:nth-child(2) { animation-delay: 0.15s; }
+.ui-dots > span:nth-child(3) { animation-delay: 0.3s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-dots > span,
+  [data-slot="spinner"] {
+    animation-duration: 2.4s;
+  }
+}
